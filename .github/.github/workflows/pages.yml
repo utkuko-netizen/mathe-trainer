@@ -1,0 +1,44 @@
+
+name: Mathe-Trainer bauen und veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Projekt herunterladen
+        uses: actions/checkout@v4
+
+      - name: Emscripten installieren
+        uses: mymindstorm/setup-emsdk@v14
+
+      - name: C++ zu WebAssembly kompilieren
+        run: em++ calculator.cpp -O2 --bind -s MODULARIZE=1 -s EXPORT_NAME=createMatheTrainerModule -s ENVIRONMENT=web -o calculator.js
+
+      - name: GitHub Pages vorbereiten
+        uses: actions/configure-pages@v5
+
+      - name: Webseite bereitstellen
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Webseite veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@v4
