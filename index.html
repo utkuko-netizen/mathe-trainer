@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Mathe Trainer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Mathe Trainer Startseite" id="brandHome">
+        <span class="brand-mark">∑</span>
+        <span>MATHE<span class="brand-light">TRAINER</span></span>
+      </a>
+      <span class="top-tag">LERNEN · ÜBEN · BESSER WERDEN</span>
+    </header>
+
+    <section class="hero" id="homeScreen">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse"></span> DEIN PERSÖNLICHER MATHE-TRAINER</span>
+        <h1>Rechnen kann<br><span>Spaß machen.</span></h1>
+        <p>Wähle deinen Trainingsmodus, löse Aufgaben und sammle Punkte. Schritt für Schritt wirst du sicherer.</p>
+      </div>
+
+      <div class="menu-section">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">SCHRITT 01</span>
+            <h2>Was möchtest du üben?</h2>
+          </div>
+          <span class="small-note">Wähle einen Modus</span>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="1">
+            <span class="mode-symbol symbol-blue">+</span>
+            <span class="mode-title">Addition</span>
+            <span class="mode-desc">Zahlen zusammenzählen</span>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="mode-card" data-mode="2">
+            <span class="mode-symbol symbol-orange">−</span>
+            <span class="mode-title">Subtraktion</span>
+            <span class="mode-desc">Zahlen voneinander abziehen</span>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="mode-card" data-mode="3">
+            <span class="mode-symbol symbol-purple">×</span>
+            <span class="mode-title">Multiplikation</span>
+            <span class="mode-desc">Zahlen miteinander malnehmen</span>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="mode-card" data-mode="4">
+            <span class="mode-symbol symbol-green">÷</span>
+            <span class="mode-title">Division</span>
+            <span class="mode-desc">Zahlen gerecht aufteilen</span>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="mode-card" data-mode="5">
+            <span class="mode-symbol symbol-pink">1×1</span>
+            <span class="mode-title">Kleines Einmaleins</span>
+            <span class="mode-desc">Das Einmaleins von 1 bis 10</span>
+            <span class="card-arrow">↗</span>
+          </button>
+          <button class="mode-card" data-mode="6">
+            <span class="mode-symbol symbol-yellow">100</span>
+            <span class="mode-title">Großes Einmaleins</span>
+            <span class="mode-desc">Malaufgaben bis 100 × 100</span>
+            <span class="card-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-footer">
+        <span>6 Trainingsmodi</span><span class="footer-dot"></span>
+        <span>10 Aufgaben pro Runde</span><span class="footer-dot"></span>
+        <span>Dein Tempo, dein Fortschritt</span>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="rangeScreen">
+      <button class="back-button" id="backToHome">← Hauptmenü</button>
+      <span class="eyebrow">SCHRITT 02</span>
+      <h1 class="screen-title">Wähle deinen<br><span>Schwierigkeitsgrad.</span></h1>
+      <p class="screen-subtitle" id="rangeSubtitle">Wie groß sollen die Ergebnisse sein?</p>
+      <div class="range-grid">
+        <button class="range-card" data-range="10"><strong>10</strong><span>Bis 10</span><small>Einfach</small></button>
+        <button class="range-card" data-range="100"><strong>100</strong><span>Bis 100</span><small>Mittel</small></button>
+        <button class="range-card" data-range="1000"><strong>1.000</strong><span>Bis 1.000</span><small>Anspruchsvoll</small></button>
+      </div>
+    </section>
+
+    <section class="screen hidden" id="quizScreen">
+      <div class="quiz-top">
+        <button class="back-button" id="quitQuiz">← Menü</button>
+        <span class="quiz-mode-label" id="quizModeLabel">ADDITION</span>
+      </div>
+      <div class="progress-row">
+        <span id="questionCounter">AUFGABE 1 VON 10</span>
+        <span id="scoreLabel">0 PUNKTE</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="question-card">
+        <span class="eyebrow">DEINE AUFGABE</span>
+        <div class="equation" id="equation">8 + 2 <span>=</span> ?</div>
+        <form id="answerForm">
+          <label for="answerInput">Deine Antwort</label>
+          <div class="answer-row">
+            <input id="answerInput" type="number" inputmode="numeric" placeholder="Ergebnis eingeben" autocomplete="off" required>
+            <button class="submit-button" type="submit" id="checkButton">Prüfen <span>→</span></button>
+          </div>
+        </form>
+        <div class="feedback hidden" id="feedback" aria-live="polite"></div>
+        <button class="next-button hidden" id="nextButton">Nächste Aufgabe <span>→</span></button>
+      </div>
+      <p class="quiz-hint">Tipp: Nimm dir Zeit und prüfe dein Ergebnis in Ruhe.</p>
+    </section>
+
+    <section class="screen hidden" id="resultScreen">
+      <div class="result-icon">✦</div>
+      <span class="eyebrow">RUNDE ABGESCHLOSSEN</span>
+      <h1 class="screen-title">Gut gemacht!</h1>
+      <p class="screen-subtitle">Hier ist deine Auswertung.</p>
+      <div class="result-score"><strong id="finalScore">0/10</strong><span>richtige Antworten</span></div>
+      <div class="result-stats">
+        <div><strong id="finalCorrect">0</strong><span>Richtig</span></div>
+        <div><strong id="finalWrong">0</strong><span>Falsch</span></div>
+        <div><strong id="finalPercent">0%</strong><span>Trefferquote</span></div>
+      </div>
+      <div class="result-actions">
+        <button class="submit-button" id="againButton">Nochmal üben <span>↻</span></button>
+        <button class="secondary-button" id="resultHomeButton">Hauptmenü</button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>MATHE TRAINER</span>
+      <span>Mit jedem Versuch ein bisschen besser.</span>
+    </footer>
+  </main>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+  <script src="calculator.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
